@@ -1,0 +1,14 @@
+name: Propose a rule
+description: Tell us what Orange should do
+title: "Rule: "
+body:
+  - type: textarea
+    id: rule
+    attributes:
+      label: Your rule, in one or two sentences
+    validations: {required: true}
+  - type: textarea
+    id: pairs
+    attributes:
+      label: What happens for each pair (lamp+lamp, lamp+router, router+lamp, router+router)
+    validations: {required: true}
