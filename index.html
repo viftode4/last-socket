@@ -37,7 +37,7 @@
 <section id="share" hidden>
   <label for="link" id="link-label"></label>
   <input id="link" readonly>
-  <div class="actions"><button id="copy">Copy link</button></div>
+  <div class="actions"><button id="copy">Send to your flatmate</button></div>
   <p id="feedback" aria-live="polite"></p>
 </section>
 <div class="actions" id="restart" hidden><button type="button">Start again</button></div>
@@ -66,7 +66,9 @@
   const feedback = document.querySelector('#feedback');
   document.querySelector('#open-turn').addEventListener('submit', event => {
     event.preventDefault();
-    const code = document.querySelector('#turn-code').value.trim().toLowerCase();
+    let code = document.querySelector('#turn-code').value.trim().toLowerCase();
+    const m = code.match(/first=(lamp|router)(?:&second=(lamp|router))?/);
+    if (m) code = ['refusal', m[1], m[2]].filter(Boolean).join('.');
     const [edition, firstPick, secondPick] = code.split('.');
     if (edition !== 'refusal' || !/^refusal\.(lamp|router)(\.(lamp|router))?$/.test(code)) {
       document.querySelector('#turn-status').textContent = 'Enter a Refusal turn code from your partner.';
@@ -89,10 +91,12 @@
   }
 
   function showLink(firstPick, secondPick) {
-    link.value = ['refusal', firstPick, secondPick].filter(Boolean).join('.');
+    const turn = new URLSearchParams({first: firstPick});
+    if (secondPick) turn.set('second', secondPick);
+    link.value = location.origin + location.pathname + '#' + turn;
     document.querySelector('#link-label').textContent = secondPick
-      ? 'Send this result code back to your flatmate.'
-      : 'Send this invitation code to your flatmate.';
+      ? 'Send this link back to your flatmate.'
+      : 'Send this link to your flatmate. One tap opens your pick.';
     feedback.textContent = '';
     share.hidden = false;
     restart.hidden = false;
@@ -125,11 +129,14 @@
   });
   document.querySelector('#copy').addEventListener('click', async () => {
     link.select();
+    if (navigator.share) {
+      try { await navigator.share({title: 'Last Socket', text: 'Lamp or router? Your turn.', url: link.value}); return; } catch {}
+    }
     try {
       await navigator.clipboard.writeText(link.value);
       feedback.textContent = 'Copied.';
     } catch {
-      feedback.textContent = 'Copy the selected code.';
+      feedback.textContent = 'Copy the selected link.';
     }
   });
 
