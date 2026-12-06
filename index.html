@@ -99,6 +99,7 @@
       : 'Send this link to your flatmate. One tap opens your pick.';
     feedback.textContent = '';
     share.hidden = false;
+    const cta = document.querySelector('#rule-cta'); if (cta) { cta.href = cta.href.replace('%5Bpage%5D', '%5Bplayed%5D'); cta.hidden = false; }
     restart.hidden = false;
   }
 
@@ -150,6 +151,6 @@
       : 'One phone, two occupied sockets. Pick a plug and challenge your flatmate. If you disagree, Orange won’t unplug either.';
   }
 </script>
-<p style="text-align:center;font:14px sans-serif;margin:16px"><a href="https://github.com/viftode4/last-socket/issues/new/choose" style="color:inherit">Think the rule is wrong? Propose a rule →</a></p>
+<p style="text-align:center;font:14px sans-serif;margin:16px"><a id="rule-cta" href="https://github.com/viftode4/last-socket/issues/new?template=propose-a-rule.yml&title=Rule+%5Bpage%5D%3A+" style="color:inherit">Think the rule is wrong? Propose a rule →</a></p>
 </body>
 </html>
