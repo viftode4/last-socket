@@ -114,8 +114,11 @@
 
   }
 
+  function tick(k) { try { fetch('https://abacus.jasoncameron.dev/hit/slime-last-socket/' + k, {mode: 'no-cors'}).catch(() => {}); } catch (e) {} }
+
   function pick(choice) {
     if (first) {
+      tick('completed');
       showResult(first, choice, true);
       showLink(first, choice);
       return;
@@ -141,6 +144,7 @@
     }
   });
 
+  tick(first ? 'opened-shared' : 'visit');
   if (first && second) {
     showResult(first, second, false);
     showLink(first, second);
